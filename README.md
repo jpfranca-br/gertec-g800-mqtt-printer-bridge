@@ -15,6 +15,8 @@ POS software.
 
 Tested on a Smart G800, Android 8.1, printer firmware V3.0.2.
 
+Curious how it was made? Read the build log: [How we built it](docs/how-we-built-it.md).
+
 ## Topics
 
 `<topic_root>/<device_id>/…`, where `topic_root` defaults to `pos` and `device_id` defaults to the terminal's serial number.
