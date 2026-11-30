@@ -17,6 +17,14 @@ Tested on a Smart G800, Android 8.1, printer firmware V3.0.2.
 
 Curious how it was made? Read the build log: [How we built it](docs/how-we-built-it.md).
 
+## TL;DR
+
+- **What it is:** an Android app for the **Gertec Smart G800** POS terminal that prints whatever it receives over MQTT: plain text, JSON layouts, templates, files (PDF/images) or ESC/POS. Works with Home Assistant, Node-RED, scripts and other software.
+- **Install:** download the APK from [Releases](../../releases), then run `adb install g800-mqtt-printer-bridge-vX.Y.Z.apk`.
+- **Configure the broker** in one of three ways: on the terminal (**Settings**), by scanning a QR code (`python tools/config_qr.py`), or from a PC (`python tools/push_config.py`).
+- **First launch:** tap **Continue** on *Review permissions*, and exempt the app from battery optimisation.
+- **Print something:** `mosquitto_pub -t pos/<serial>/cmd/print -m "Hello"`. In Home Assistant you can also use the `notify` entity the app creates.
+
 ## Topics
 
 `<topic_root>/<device_id>/…`, where `topic_root` defaults to `pos` and `device_id` defaults to the terminal's serial number.
